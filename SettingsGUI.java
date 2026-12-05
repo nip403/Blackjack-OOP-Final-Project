@@ -95,10 +95,56 @@ public class SettingsGUI {
         btnSave.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-                fSettings.dispose();
-				fMain.setVisible(true);
+                try {
+                    // Parse User Inputted Settings 
+                    int rounds = Integer.parseInt(txtRounds.getText().trim());
+                    int minBet = Integer.parseInt(txtMinBet.getText().trim());
+                    int maxBet = Integer.parseInt(txtMaxBet.getText().trim());
+                    int decks = Integer.parseInt(txtDecks.getText().trim());
+
+                    // Validate Inputted Settings
+                    if(rounds <= 0){
+                        JOptionPane.showMessageDialog(fSettings, "Number of rounds has to be positive.", 
+                                                             "Invalid Input", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                    if(minBet <= 0){
+                        JOptionPane.showMessageDialog(fSettings, "Minimum bet has to be positive.", 
+                                                             "Invalid Input", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                    if(maxBet <= 0){
+                        JOptionPane.showMessageDialog(fSettings, "Maximum bet has to be positive.", 
+                                                             "Invalid Input", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                    if(decks <= 0){
+                        JOptionPane.showMessageDialog(fSettings, "Number of decks has to be positive.", 
+                                                             "Invalid Input", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                    if(decks > 8){
+                        JOptionPane.showMessageDialog(fSettings, "Number of decks cannot exceed 8.", 
+                                                             "Invalid Input", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                    if(maxBet < minBet){
+                        JOptionPane.showMessageDialog(fSettings, "Minimum bet cannot exceed maximum bet.", 
+                                                             "Invalid Input", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
+                    // TODO: Pass rounds, minBet, maxBet, decks to GameSettings
+
+                    fSettings.dispose();
+				    fMain.setVisible(true);
+                } 
+                catch (NumberFormatException ex){
+                    JOptionPane.showMessageDialog(fSettings, "Please enter valid whole numbers for all settings.", 
+                                                             "Invalid Input", JOptionPane.ERROR_MESSAGE);
+                }
+
                 System.out.println("Save Pressed");
-                // TO DO: Implement Save Button Functionality
 			}
 		});
 
