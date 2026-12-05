@@ -1,4 +1,6 @@
 import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.*;
 
 public class MainGUI {
@@ -13,7 +15,8 @@ public class MainGUI {
     // MainGUI Constructor
     public MainGUI(){
         initFrame();
-        initComponents(); 
+        initComponents();
+        initListeners();
         fMain.setVisible(true);
     }
 
@@ -54,5 +57,44 @@ public class MainGUI {
 
         //Adjust Font of Title
         title.setFont(new Font("SansSerif", Font.BOLD, 36));
+    }
+
+    //Initialize Action Listeners
+    private void initListeners(){
+        // Add Quit Button Functionality 
+        btnQuit.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+                fMain.dispose();
+				System.exit(0);
+			}
+		});
+
+        // Add New Game Button Functionality 
+        btnNewGame.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+                System.out.println("New Game Pressed");
+                // TO DO 
+			}
+		});
+
+        // Add Continue Button Functionality 
+        btnContinue.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+                System.out.println("Continue Pressed");
+                // TO DO 
+			}
+		});
+
+        // Add Settings Button Functionality 
+        btnSettings.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+                System.out.println("Settings Pressed");
+                // TO DO 
+			}
+		});
     }
 }
