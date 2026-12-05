@@ -92,8 +92,8 @@ public class MainGUI {
         btnSettings.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-                System.out.println("Settings Pressed");
-                // TO DO 
+                fMain.setVisible(false);
+                SettingsGUI settingsMenu = new SettingsGUI(fMain);
 			}
 		});
     }

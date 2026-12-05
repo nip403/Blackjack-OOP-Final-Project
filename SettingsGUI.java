@@ -1,0 +1,115 @@
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.*;
+
+public class SettingsGUI {
+    //Private Instance Variables
+    private JFrame fSettings;
+    private JFrame fMain;
+    private JLabel title;
+    private JLabel lblRounds;
+    private JLabel lblMinBet;
+    private JLabel lblMaxBet;
+    private JLabel lblDecks;
+    private JTextField txtRounds;
+    private JTextField txtMinBet;
+    private JTextField txtMaxBet;
+    private JTextField txtDecks;
+    private JButton btnSave;
+    private JButton btnBack;
+
+    // SettingsGUI Constructor
+    public SettingsGUI(JFrame fMain){
+        this.fMain = fMain;
+        initFrame();
+        initComponents();
+        initListeners();
+        fSettings.setVisible(true);
+    }
+
+    // Instantiate Frame and Adjust Display Size
+    private void initFrame(){
+        fSettings = new JFrame();
+	    fSettings.setSize(900, 650);
+        fSettings.setLayout(null);
+        fSettings.setTitle("Blackjack - Settings");
+        fSettings.setLocationRelativeTo(null);
+        fSettings.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        fSettings.setResizable(false);
+    }
+
+    // Instantiate Components
+    private void initComponents(){
+        // Instantiate Title and Buttons
+        title = new JLabel("Settings");
+        btnSave = new JButton("Save");
+        btnBack = new JButton("Back");
+        fSettings.add(title);
+        fSettings.add(btnSave);
+        fSettings.add(btnBack);
+
+        // Instantiate Labels
+        lblRounds = new JLabel("Rounds:");
+        lblMinBet = new JLabel("Min Bet:");
+        lblMaxBet = new JLabel("Max Bet:");
+        lblDecks = new JLabel("Decks:");
+        fSettings.add(lblRounds);
+        fSettings.add(lblMinBet);
+        fSettings.add(lblMaxBet);
+        fSettings.add(lblDecks);
+
+        // Instantiate Text Fields (with placeholder values)
+        txtRounds = new JTextField("10");
+        txtMinBet = new JTextField("10");
+        txtMaxBet = new JTextField("500");
+        txtDecks = new JTextField("1");
+        fSettings.add(txtRounds);
+        fSettings.add(txtMinBet);
+        fSettings.add(txtMaxBet);
+        fSettings.add(txtDecks);
+
+        //Set Bounds 
+        title.setBounds(250, 50, 400, 60);
+        btnBack.setBounds(460, 420, 180, 45);
+        btnSave.setBounds(260, 420, 180, 45);
+        lblRounds.setBounds(260, 160, 180, 35);
+        lblMinBet.setBounds(260, 215, 180, 35);
+        lblMaxBet.setBounds(260, 270, 180, 35);
+        lblDecks.setBounds(260, 325, 180, 35);
+        txtRounds.setBounds(460, 160, 180, 35);
+        txtMinBet.setBounds(460, 215, 180, 35);
+        txtMaxBet.setBounds(460, 270, 180, 35);
+        txtDecks.setBounds(460, 325, 180, 35);
+
+        //Set Alignment 
+        title.setHorizontalAlignment(SwingConstants.CENTER);
+
+        //Adjust Font of Title
+        title.setFont(new Font("SansSerif", Font.BOLD, 36));
+    }
+
+    //Initialize Action Listeners
+    private void initListeners(){
+        // Add Save Button Functionality 
+        btnSave.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+                fSettings.dispose();
+				fMain.setVisible(true);
+                System.out.println("Save Pressed");
+                // TO DO: Implement Save Button Functionality
+			}
+		});
+
+        // Add Back Button Functionality 
+        btnBack.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+                fSettings.dispose();
+				fMain.setVisible(true);
+                // TO DO 
+			}
+		});
+    }
+}
