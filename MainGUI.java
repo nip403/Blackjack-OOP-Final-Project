@@ -1,6 +1,8 @@
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import javax.swing.*;
 
 public class MainGUI {
@@ -11,6 +13,8 @@ public class MainGUI {
     private JButton btnContinue;
     private JButton btnSettings;
     private JButton btnQuit;
+    private GameSettings settings = new GameSettings();
+    private GameEngine currentGame;
 
     // MainGUI Constructor
     public MainGUI(){
@@ -74,8 +78,15 @@ public class MainGUI {
         btnNewGame.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-                System.out.println("New Game Pressed");
-                // TO DO 
+                if(currentGame != null && !currentGame.isGameOver()){
+                    int choice = JOptionPane.showConfirmDialog(fMain, "Existing game in progress. Start a new game anyway?", "New Game", JOptionPane.YES_NO_OPTION);
+                    
+                    if(choice != JOptionPane.YES_OPTION){
+                        return;
+                    }
+                }
+                currentGame = new GameEngine(settings);
+                openGame();
 			}
 		});
 
@@ -83,8 +94,7 @@ public class MainGUI {
         btnContinue.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-                System.out.println("Continue Pressed");
-                // TO DO 
+                openGame();
 			}
 		});
 
@@ -96,5 +106,18 @@ public class MainGUI {
                 SettingsGUI settingsMenu = new SettingsGUI(fMain);
 			}
 		});
+
+        // grey out continue
+        fMain.addComponentListener(new ComponentAdapter() {
+			@Override
+			public void componentShown(ComponentEvent e) {
+                btnContinue.setEnabled(currentGame != null && !currentGame.isGameOver());
+			}
+		});
+    }
+
+    private void openGame() {
+        fMain.setVisible(false);
+        new GameGUI(fMain, currentGame);
     }
 }
