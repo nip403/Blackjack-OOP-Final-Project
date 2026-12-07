@@ -100,12 +100,12 @@ public class MainGUI {
 
         // Add Settings Button Functionality 
         btnSettings.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
+            @Override
+            public void actionPerformed(ActionEvent e) {
                 fMain.setVisible(false);
-                SettingsGUI settingsMenu = new SettingsGUI(fMain);
-			}
-		});
+                new SettingsGUI(fMain, settings);
+            }   
+        });
 
         // grey out continue
         fMain.addComponentListener(new ComponentAdapter() {

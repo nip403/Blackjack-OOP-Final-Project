@@ -24,4 +24,20 @@ public class GameSettings { // todo connect to settings gui
     public int getStartingBalance() {
         return startingBalance;
     }
+
+    public void setRounds(int rounds) {
+        this.rounds = rounds;
+    }
+
+    public void setMinBet(int minBet) {
+        this.minBet = minBet;
+    }
+
+    public void setMaxBet(int maxBet) {
+        this.maxBet = maxBet;
+    }
+
+    public void setNumDecks(int numDecks) {
+        this.numDecks = numDecks;
+    }
 }

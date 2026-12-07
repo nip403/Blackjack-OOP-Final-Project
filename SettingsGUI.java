@@ -7,6 +7,7 @@ public class SettingsGUI {
     //Private Instance Variables
     private JFrame fSettings;
     private JFrame fMain;
+    private GameSettings settings;
     private JLabel title;
     private JLabel lblRounds;
     private JLabel lblMinBet;
@@ -20,8 +21,9 @@ public class SettingsGUI {
     private JButton btnBack;
 
     // SettingsGUI Constructor
-    public SettingsGUI(JFrame fMain){
+    public SettingsGUI(JFrame fMain, GameSettings settings){
         this.fMain = fMain;
+        this.settings = settings;
         initFrame();
         initComponents();
         initListeners();
@@ -59,11 +61,11 @@ public class SettingsGUI {
         fSettings.add(lblMaxBet);
         fSettings.add(lblDecks);
 
-        // Instantiate Text Fields (with placeholder values)
-        txtRounds = new JTextField("10");
-        txtMinBet = new JTextField("10");
-        txtMaxBet = new JTextField("500");
-        txtDecks = new JTextField("1");
+        // Instantiate Text Fields (with current values from GameSettings)
+        txtRounds = new JTextField(String.valueOf(settings.getRounds()));
+        txtMinBet = new JTextField(String.valueOf(settings.getMinBet()));
+        txtMaxBet = new JTextField(String.valueOf(settings.getMaxBet()));
+        txtDecks = new JTextField(String.valueOf(settings.getNumDecks()));
         fSettings.add(txtRounds);
         fSettings.add(txtMinBet);
         fSettings.add(txtMaxBet);
@@ -134,17 +136,19 @@ public class SettingsGUI {
                         return;
                     }
 
-                    // TODO: Pass rounds, minBet, maxBet, decks to GameSettings
+                    // Pass validated values to GameSettings
+                    settings.setRounds(rounds);
+                    settings.setMinBet(minBet);
+                    settings.setMaxBet(maxBet);
+                    settings.setNumDecks(decks);
 
                     fSettings.dispose();
-				    fMain.setVisible(true);
+                    fMain.setVisible(true);
                 } 
                 catch (NumberFormatException ex){
                     JOptionPane.showMessageDialog(fSettings, "Please enter valid whole numbers for all settings.", 
                                                              "Invalid Input", JOptionPane.ERROR_MESSAGE);
                 }
-
-                System.out.println("Save Pressed");
 			}
 		});
 
@@ -154,7 +158,6 @@ public class SettingsGUI {
 			public void actionPerformed(ActionEvent e) {
                 fSettings.dispose();
 				fMain.setVisible(true);
-                // TO DO 
 			}
 		});
     }
