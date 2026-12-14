@@ -3,7 +3,7 @@ public class GameSettings { // todo connect to settings gui
     private int minBet = 10;
     private int maxBet = 500;
     private int numDecks = 1;
-    private int startingBalance = 1000;
+    private final int startingBalance = 1000;
 
     public int getRounds(){
         return rounds;
