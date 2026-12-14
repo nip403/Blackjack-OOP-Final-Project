@@ -13,7 +13,7 @@ public class MainGUI {
     private JButton btnContinue;
     private JButton btnSettings;
     private JButton btnQuit;
-    private GameSettings settings = new GameSettings();
+    private final GameSettings settings = new GameSettings();
     private GameEngine currentGame;
 
     // MainGUI Constructor
@@ -31,7 +31,7 @@ public class MainGUI {
         fMain.setLayout(null);
         fMain.setTitle("BlackJack");
         fMain.setLocationRelativeTo(null);
-        fMain.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        fMain.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         fMain.setResizable(false);
     }
 

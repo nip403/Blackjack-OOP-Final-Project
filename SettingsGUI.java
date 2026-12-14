@@ -37,7 +37,7 @@ public class SettingsGUI {
         fSettings.setLayout(null);
         fSettings.setTitle("Blackjack - Settings");
         fSettings.setLocationRelativeTo(null);
-        fSettings.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        fSettings.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         fSettings.setResizable(false);
     }
 

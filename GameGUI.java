@@ -6,8 +6,8 @@ import javax.swing.*;
 public class GameGUI {
     //Private Instance Variables
     private JFrame fGame;
-    private JFrame fMain;
-    private GameEngine game;
+    private final JFrame fMain;
+    private final GameEngine game;
     private JLabel lblBalance;
     private JLabel lblRounds;
     private JLabel lblCurrentBet;
@@ -41,7 +41,7 @@ public class GameGUI {
         fGame.setLayout(null);
         fGame.setTitle("Blackjack - Game");
         fGame.setLocationRelativeTo(null);
-        fGame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        fGame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         fGame.setResizable(false);
     }
 
@@ -142,7 +142,6 @@ public class GameGUI {
                     if(!valid){
                         JOptionPane.showMessageDialog(fGame, "Invalid bet. Please enter a valid amount.", 
                                                              "Invalid Input", JOptionPane.ERROR_MESSAGE);
-                        return;
                     }
                     else{
                         txtBet.setText("");
@@ -153,8 +152,6 @@ public class GameGUI {
                     JOptionPane.showMessageDialog(fGame, "Please enter valid bet.", 
                                                              "Invalid Input", JOptionPane.ERROR_MESSAGE);
                 }
-
-                System.out.println("Place Bet Pressed");
 			}
 		});
 

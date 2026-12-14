@@ -1,10 +1,10 @@
 public class GameEngine {
-    private Deck deck;
-    private Hand playerHand = new Hand();
-    private Hand dealerHand = new Hand();
+    private final Deck deck;
+    private final Hand playerHand = new Hand();
+    private final Hand dealerHand = new Hand();
     private int roundsLeft;
-    private int minBet;
-    private int maxBet;
+    private final int minBet;
+    private final int maxBet;
     private int balance;
     private int bet;
     private boolean playerTurn;
